@@ -1,4 +1,4 @@
-# MalPop Italian — it.malpop.com (v2.0 · 11,000 items)
+# MalPop Italian — it.malpop.com (v2.0 · 13,000 items)
 
 Real Italian one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · vi · th · fr · de · pt`).
@@ -8,10 +8,10 @@ Real Italian one pop at a time — a mobile-first, zero-build static web app for
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
 | 1 | 🔤 Sounds — pronunciation · stress · double consonants | 45 | 5 groups × 9 · 1.0x / 0.8x / 🔁 3x TTS |
-| 2 | 📚 Vocab | **5,000** | 20 categories = 10 × 50 + 10 new × 450 · 50 SAMPLE / 4,950 PRO · 10-language meanings · lazy chunks `data-vocab-2.js … data-vocab-10.js` (9 × 500, loaded on first Vocab open / global search) |
+| 2 | 📚 Vocab | **6,000** | 30 categories = 10 × 50 + 10 new × 450 + 10 more × 100 (cook · pets · weather · drive · music · sport · garden · science · beauty · school) · 100 SAMPLE / 5,900 PRO · 10-language meanings · lazy chunks `data-vocab-2.js … data-vocab-12.js` (11 × 500, loaded on first Vocab open / global search) |
 | 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 100 + 200 | Vibe: 10 categories × 10 trios (300 lines) · Love & Rizz: 5 groups × 40 (Cute · Smooth · Classy · Crush · Couple) |
 | 4 | 🧩 Core Patterns | **3,000** | Beginner 1,000 · Travel/Daily 1,000 · Polite/Business 1,000 · 6,000 examples · base 300 + lazy `data-patterns-ext.js` (+2,700) |
-| 5 | 🧳 Travel Survival | **1,300** | 11 situations (airport 120 · immigration 110 · hotel 130 · restaurant 130 · taxi 100 · café 110 · shopping 130 · hospital 120 · emergency 100 · transport 120 · phone 130) + 🚨 `tel:` bar 112 · 113 · 118 · 9:16 emergency wallpaper · Klook card |
+| 5 | 🧳 Travel Survival | **2,300** | 21 situations: 11 original (airport 120 · immigration 110 · hotel 130 · restaurant 130 · taxi 100 · café 110 · shopping 130 · hospital 120 · emergency 100 · transport 120 · phone 130) + 10 new × 100 (bank · tour · car · lost · rent · night · post · tickets · salon · gym, lazy `data-survival-2.js`, 50 SAMPLE / 950 PRO) + 🚨 `tel:` bar 112 · 113 · 118 · 9:16 emergency wallpaper · Klook card |
 | 6 | 🌍 Standard Italian vs Rome · Milan · Naples · Sicily | 400 | 4 regions × 100 |
 | 7 | 📚 Textbook vs Real | 300 | 60 existing + 240 (8 situations × 30 things) |
 | 8 | 💼 Business Italian | **140** | lazy `data-business-140.js` · 5 categories × 28 (email · meeting · schedule · negotiation · titles) · 20 SAMPLE / 120 PRO |
@@ -21,25 +21,26 @@ Real Italian one pop at a time — a mobile-first, zero-build static web app for
 | 12 | 🎮 Survival Quiz | 5 levels × 8 Q | vocabulary → café & shopping → travel & hotel → regional Italian → textbook vs real |
 
 Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3·7·14 days) · 🎧 Hands-free listening ·
-🔍 Global instant search (**11,000** items = 45 + 5,000 + 100 + 200 + 3,000 + 1,300 + 400 + 300 + 140 + 100 + 100 + 315) ·
+🔍 Global instant search (**13,000** items = 45 + 6,000 + 100 + 200 + 3,000 + 2,300 + 400 + 300 + 140 + 100 + 100 + 315) ·
 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme · `← MalPop` hub link · notranslate.
 
 ## Files
 
 - `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only; `?v=20` cache tails)
-- Base (script-tagged): `data-pron.js` (45) · `data-vocab.js` (500 base + meta for 5,000) · `data-vibe.js` (100) · `data-rizz.js` (200) · `data-patterns.js` (300 base + meta for 3,000) · `data-survival.js` (1,300) · `data-regional.js` (400) · `data-textbook.js` (300)
-- Lazy (injected on first need): `data-vocab-2.js … data-vocab-10.js` (4,500) · `data-patterns-ext.js` (2,700) · `data-business-140.js` (140) · `data-humor-100.js` (100) · `data-literal-100.js` (100) · `data-connectors-100.js` (315)
-- `assets/` — 3D Italian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630, v2.0 · 11,000)
+- Base (script-tagged): `data-pron.js` (45) · `data-vocab.js` (500 base + meta for 6,000) · `data-vibe.js` (100) · `data-rizz.js` (200) · `data-patterns.js` (300 base + meta for 3,000) · `data-survival.js` (1,300) · `data-regional.js` (400) · `data-textbook.js` (300)
+- Lazy (injected on first need): `data-vocab-2.js … data-vocab-12.js` (5,500) · `data-patterns-ext.js` (2,700) · `data-survival-2.js` (1,000) · `data-business-140.js` (140) · `data-humor-100.js` (100) · `data-literal-100.js` (100) · `data-connectors-100.js` (315)
+- `assets/` — 3D Italian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630, v2.0 · 13,000)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` · `CNAME` (`it.malpop.com`) · `robots.txt` · `sitemap.xml`
-- `qa/verify_v2.py` — Playwright QA (39 checks, local + live; 1280×900 + 390×844)
+- `qa/verify_13000.py` — Playwright QA (local + live; 1280×900 + 390×844 · 13,000 · 6,000 vocab · 2,300 survival · Pro lock)
+- `qa/verify_v2.py` — legacy QA from the previous content release (kept for history)
 
 ## Local run & QA
 
 ```bash
 python3 -m http.server 8790                      # http://127.0.0.1:8790/
-python3 qa/verify_v2.py --target local           # 39/39 → qa/out/report_v2_local.txt
-python3 qa/verify_v2.py --target live            # same against https://it.malpop.com/ + evidence screenshot
-                                                 # → downloads/malpop-it-11k-live-2026-12-29.png
+python3 qa/verify_13000.py --target local        # → qa/out/report_13000_local.txt
+python3 qa/verify_13000.py --target live         # same against https://it.malpop.com/ + evidence screenshot
+                                                 # → downloads/malpop-it-13k-live-2026-12-30.png
 ```
 
 Deploy target: GitHub Pages (`main` push) + custom domain `it.malpop.com` (CNAME).

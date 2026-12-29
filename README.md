@@ -29,9 +29,12 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar · 🔁 Review Notebook (SRS 1·3�
 - `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only; `?v=20` cache tails)
 - Base (script-tagged): `data-pron.js` (45) · `data-vocab.js` (500 base + meta for 6,000) · `data-vibe.js` (100) · `data-rizz.js` (200) · `data-patterns.js` (300 base + meta for 3,000) · `data-survival.js` (1,300) · `data-regional.js` (400) · `data-textbook.js` (300)
 - Lazy (injected on first need): `data-vocab-2.js … data-vocab-12.js` (5,500) · `data-patterns-ext.js` (2,700) · `data-survival-2.js` (1,000) · `data-business-140.js` (140) · `data-humor-100.js` (100) · `data-literal-100.js` (100) · `data-connectors-100.js` (315)
+- `audio/sample/` — **149 native Italian MP3** (Kore · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim · no ID3) for the first-exposure SAMPLE cards: Sounds 17 · Vocab 20 SAMPLE categories × (word + example) 40 · Survival 19 SAMPLE situations × 2 = 38 · Patterns 3 levels × 4 × 2 = 24 · Vibe 6 · Rizz 6 · Regional 4 regions × (standard + local) 8 · Textbook 4 · Glue 10 (153 rows → 149 unique keys). `app.js` `SAMPLE_AUDIO_MAP` + `sampleAudioFile` / `sampleAudioPlay` / `stopSampleAudio` → **MP3-first** (`playbackRate` 1.0x / 0.8x / 0.75x, 🔁 3x 1.0→0.8→1.0) → Web Speech smart-voice fallback for unmapped/failed text. QA hooks: `window.MalPopIT.sampleAudioMap / sampleAudioFile / sampleAudioPlay / stopSampleAudio / sampleAudioState`
 - `assets/` — 3D Italian-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630, v2.0 · 13,000)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` · `CNAME` (`it.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_13000.py` — Playwright QA (local + live; 1280×900 + 390×844 · 13,000 · 6,000 vocab · 2,300 survival · Pro lock)
+- `qa/verify_sample_mp3.py` — free-sample MP3 QA (local + live, 31 checks: 149 MP3 HTTP 200 · map 153 keys · 1.0x/0.8x/0.75x · 🔁 3x · UI Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue · unmapped fallback · 13,000 preserved · overflow 0 · composite proof screenshot) · `qa/sample_mp3_manifest.json`
+- `qa/verify_smart_voice.py` — smart voice picker QA (local + live, 20/22 checks; clicks a visible `[data-speak]` without an MP3 so the Web-Speech picker is exercised on the fallback path)
 - `qa/verify_v2.py` — legacy QA from the previous content release (kept for history)
 
 ## Local run & QA
@@ -41,6 +44,10 @@ python3 -m http.server 8790                      # http://127.0.0.1:8790/
 python3 qa/verify_13000.py --target local        # → qa/out/report_13000_local.txt
 python3 qa/verify_13000.py --target live         # same against https://it.malpop.com/ + evidence screenshot
                                                  # → downloads/malpop-it-13k-live-2026-12-30.png
+python3 qa/verify_sample_mp3.py                  # sample MP3 QA (local · 31 checks · qa/out/report_sample_mp3.txt)
+python3 qa/verify_sample_mp3.py --live           # same against https://it.malpop.com/ + composite evidence screenshot
+                                                 # → downloads/it-sample-mp3-live-2026-12-30.png
+python3 qa/verify_smart_voice.py [--live]        # smart voice picker regression (20 local / 22 live)
 ```
 
 Deploy target: GitHub Pages (`main` push) + custom domain `it.malpop.com` (CNAME).

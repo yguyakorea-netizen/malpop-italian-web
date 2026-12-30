@@ -28,7 +28,7 @@ MAN = json.load(open(os.path.join(HERE, 'sample_mp3_manifest.json'), encoding='u
 ROWS = MAN['rows']
 UNIQ = [r for r in ROWS if r['id'] == r['owner']]
 KEYS = sorted({r['key'] for r in ROWS})
-assert len(ROWS) == 173 and len(UNIQ) == 169 and len(KEYS) == 169
+assert len(ROWS) == 373 and len(UNIQ) == 369 and len(KEYS) == 369
 
 results = []
 
@@ -98,7 +98,7 @@ def http_check(base, label):
             if r.status != 200 or len(b) < 800: bad.append((c['file'], r.status, len(b)))
         except Exception as e:
             bad.append((c['file'], str(e)[:40]))
-    check('%s: 169 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
+    check('%s: 369 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
 
 
 def main():
@@ -115,11 +115,11 @@ def main():
     if live:
         base = LIVE
         http_check(LIVE, 'LIVE')
-        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230sample', timeout=20).read().decode('utf-8', 'ignore')
+        app = urllib.request.urlopen(LIVE + 'app.js?v=20261230core200', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261230sample · SAMPLE_AUDIO_MAP 169 · index.html cache-bust',
-              'app.js?v=20261230sample' in idx and app.count('audio/sample/') >= 169 and 'SAMPLE_AUDIO_MAP' in app,
-              [app.count('audio/sample/'), 'app.js?v=20261230sample' in idx])
+        check('LIVE: app.js?v=20261230core200 · SAMPLE_AUDIO_MAP 369 · index.html cache-bust',
+              'app.js?v=20261230core200' in idx and app.count('audio/sample/') >= 369 and 'SAMPLE_AUDIO_MAP' in app,
+              [app.count('audio/sample/'), 'app.js?v=20261230core200' in idx])
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/' % port
@@ -148,11 +148,11 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopIT ? window.MalPopIT.isPro() : null
             })""")
-            check('API: MalPopIT.sampleAudioMap 169 · app.js?v=20261230sample · Pro locked (false)',
-                  info['hasIT'] and info['map'] == 169 and info['appSrc'] in ('app.js?v=20261230sample', 'app.js?v=20261230-16kmp3') and info['pro'] is False, info)
+            check('API: MalPopIT.sampleAudioMap 369 · app.js?v=20261230core200 · Pro locked (false)',
+                  info['hasIT'] and info['map'] == 369 and info['appSrc'] in ('app.js?v=20261230core200',) and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopIT.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
-            check('API: sampleAudioFile resolves all 173 manifest keys (149 unique files)', len(miss) == 0, miss[:8])
+            check('API: sampleAudioFile resolves all 373 manifest keys (369 unique files)', len(miss) == 0, miss[:8])
 
             # 3) speak(): MP3 1.0x / 0.8x / 0.75x
             pg.evaluate("() => { window.__audioLog.length = 0; window.__ttsLog.length = 0; }")

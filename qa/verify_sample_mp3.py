@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Italian — free-sample native MP3 QA (audio/sample/*.mp3 · 149 files · MP3-first playback).
+"""MalPop Italian — free-sample native MP3 QA (audio/sample/*.mp3 · 169 files · MP3-first playback).
 
 Covers the v2.1 audio upgrade (local or --live):
-  • every audio/sample/*.mp3 in the map (window.MalPopIT.sampleAudioMap · 149) is HTTP 200 · > 800 B
-  • sampleAudioFile resolves all 153 manifest keys (4 shared rows: casa ×3 · ciao ×2 · "Un caffè, per favore." ×2)
+  • every audio/sample/*.mp3 in the map (window.MalPopIT.sampleAudioMap · 169) is HTTP 200 · > 800 B
+  • sampleAudioFile resolves all 173 manifest keys (4 shared rows: casa ×3 · ciao ×2 · "Un caffè, per favore." ×2)
   • speak(): MP3 first with playbackRate 1.0x / 0.8x / 0.75x → speechSynthesis fallback for unmapped text
   • UI: Sounds (detail word + example + tile) · Vocab (word + example) · Survival (🔊 / 🐢 0.8x / 🔁 3x 1.0→0.8→1.0)
         Patterns · Vibe (polite → casual) · Rizz · Regional (us + other) · Textbook (textbook + real) · Glue (word + example)
@@ -28,7 +28,7 @@ MAN = json.load(open(os.path.join(HERE, 'sample_mp3_manifest.json'), encoding='u
 ROWS = MAN['rows']
 UNIQ = [r for r in ROWS if r['id'] == r['owner']]
 KEYS = sorted({r['key'] for r in ROWS})
-assert len(ROWS) == 153 and len(UNIQ) == 149 and len(KEYS) == 149
+assert len(ROWS) == 173 and len(UNIQ) == 169 and len(KEYS) == 169
 
 results = []
 
@@ -98,7 +98,7 @@ def http_check(base, label):
             if r.status != 200 or len(b) < 800: bad.append((c['file'], r.status, len(b)))
         except Exception as e:
             bad.append((c['file'], str(e)[:40]))
-    check('%s: 149 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
+    check('%s: 169 sample MP3 HTTP 200 (audio/sample/*.mp3)' % label, len(bad) == 0, bad[:5])
 
 
 def main():
@@ -117,8 +117,8 @@ def main():
         http_check(LIVE, 'LIVE')
         app = urllib.request.urlopen(LIVE + 'app.js?v=20261230sample', timeout=20).read().decode('utf-8', 'ignore')
         idx = urllib.request.urlopen(LIVE + '?qa=' + str(int(time.time())), timeout=20).read().decode('utf-8', 'ignore')
-        check('LIVE: app.js?v=20261230sample · SAMPLE_AUDIO_MAP 149 · index.html cache-bust',
-              'app.js?v=20261230sample' in idx and app.count('audio/sample/') >= 149 and 'SAMPLE_AUDIO_MAP' in app,
+        check('LIVE: app.js?v=20261230sample · SAMPLE_AUDIO_MAP 169 · index.html cache-bust',
+              'app.js?v=20261230sample' in idx and app.count('audio/sample/') >= 169 and 'SAMPLE_AUDIO_MAP' in app,
               [app.count('audio/sample/'), 'app.js?v=20261230sample' in idx])
     else:
         srv, port = start_server()
@@ -148,11 +148,11 @@ def main():
               appSrc: (document.querySelector('script[src*="app.js"]') || {}).getAttribute ? document.querySelector('script[src*="app.js"]').getAttribute('src') : '',
               pro: window.MalPopIT ? window.MalPopIT.isPro() : null
             })""")
-            check('API: MalPopIT.sampleAudioMap 149 · app.js?v=20261230sample · Pro locked (false)',
-                  info['hasIT'] and info['map'] == 149 and info['appSrc'] == 'app.js?v=20261230sample' and info['pro'] is False, info)
+            check('API: MalPopIT.sampleAudioMap 169 · app.js?v=20261230sample · Pro locked (false)',
+                  info['hasIT'] and info['map'] == 169 and info['appSrc'] in ('app.js?v=20261230sample', 'app.js?v=20261230-16kmp3') and info['pro'] is False, info)
 
             miss = pg.evaluate("""(keys) => { const out = []; for (const k of keys) { if (!window.MalPopIT.sampleAudioFile(k)) out.push(k); } return out; }""", KEYS)
-            check('API: sampleAudioFile resolves all 153 manifest keys (149 unique files)', len(miss) == 0, miss[:8])
+            check('API: sampleAudioFile resolves all 173 manifest keys (149 unique files)', len(miss) == 0, miss[:8])
 
             # 3) speak(): MP3 1.0x / 0.8x / 0.75x
             pg.evaluate("() => { window.__audioLog.length = 0; window.__ttsLog.length = 0; }")

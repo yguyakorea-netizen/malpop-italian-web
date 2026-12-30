@@ -517,7 +517,27 @@
     "tu vuoi / Lei vuole": "audio/sample/gw-061.mp3",
     "Tu vuoi un caffè? · Lei vuole un caffè?": "audio/sample/gw-061-ex.mp3",
     "prima di tutto": "audio/sample/gw-081.mp3",
-    "Prima di tutto, lasciami spiegare.": "audio/sample/gw-081-ex.mp3"
+    "Prima di tutto, lasciami spiegare.": "audio/sample/gw-081-ex.mp3",
+    "però": "audio/sample/gw-002.mp3",
+    "È buono, però è caro.": "audio/sample/gw-002-ex.mp3",
+    "quindi": "audio/sample/gw-003.mp3",
+    "Piove, quindi restiamo a casa.": "audio/sample/gw-003-ex.mp3",
+    "poco": "audio/sample/gw-022.mp3",
+    "Parlo poco italiano.": "audio/sample/gw-022-ex.mp3",
+    "tanto": "audio/sample/gw-023.mp3",
+    "Ti voglio tanto bene.": "audio/sample/gw-023-ex.mp3",
+    "niente": "audio/sample/gw-042.mp3",
+    "Niente, lascia stare.": "audio/sample/gw-042-ex.mp3",
+    "boh": "audio/sample/gw-043.mp3",
+    "Boh, non lo so proprio.": "audio/sample/gw-043-ex.mp3",
+    "tu sei / Lei è": "audio/sample/gw-062.mp3",
+    "Tu sei pronto? · Lei è pronto?": "audio/sample/gw-062-ex.mp3",
+    "tu hai / Lei ha": "audio/sample/gw-063.mp3",
+    "Tu hai tempo? · Lei ha tempo?": "audio/sample/gw-063-ex.mp3",
+    "innanzitutto": "audio/sample/gw-082.mp3",
+    "Innanzitutto, benvenuto!": "audio/sample/gw-082-ex.mp3",
+    "in primo luogo": "audio/sample/gw-083.mp3",
+    "In primo luogo, dobbiamo prenotare.": "audio/sample/gw-083-ex.mp3"
   };
   var sampleAudio = { el: null, token: 0, playing: null, last: null };
   function sampleAudioFile(text) {

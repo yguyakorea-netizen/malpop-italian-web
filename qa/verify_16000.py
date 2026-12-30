@@ -6,7 +6,7 @@ Checks: 16,000 global search (Vocab 6,600 · Patterns 5,200 · Survival 2,500) �
 lazy packs (vocab chunks 13–14 + data-survival-3.js) · new categories/situations present ·
 Pro lock · Business Italian label (no "Business English"/"Natural English" anywhere) ·
 10 UI languages · desktop 1280×900 + mobile 390×844 (zero console errors · zero broken images ·
-zero horizontal overflow) · 149 sample MP3 files intact · smart voice regression.
+zero horizontal overflow) · 169 sample MP3 files intact · smart voice regression.
 
 Usage:
   python3 qa/verify_16000.py --target local
@@ -379,7 +379,7 @@ def run(target):
         check('[%s] Mobile — zero console / page errors' % target, not m_errs, m_errs[:5])
         mctx.close()
 
-        # ── sample MP3 regression: 149 files HTTP 200 + map intact ──
+        # ── sample MP3 regression: 169 files HTTP 200 + map intact ──
         man = json.load(open(os.path.join(ROOT, 'qa', 'sample_mp3_manifest.json'), encoding='utf-8'))
         files = sorted({r['file'] for r in man['rows']})
         mp3_bad = []
@@ -392,9 +392,9 @@ def run(target):
                     mp3_bad.append((f, r.status))
             except Exception as exc:
                 mp3_bad.append((f, str(exc)[:60]))
-        check('[%s] SAMPLE MP3 regression: %d files HTTP 200' % (target, len(files)), len(files) == 149 and not mp3_bad, mp3_bad[:6])
+        check('[%s] SAMPLE MP3 regression: %d files HTTP 200' % (target, len(files)), len(files) == 169 and not mp3_bad, mp3_bad[:6])
         mapinfo = pg.evaluate("() => ({map: Object.keys(window.MalPopIT.sampleAudioMap).length, fn: typeof window.MalPopIT.sampleAudioFile})")
-        check('[%s] SAMPLE_AUDIO_MAP intact (149 keys · resolver present)' % target, mapinfo['map'] == 149 and mapinfo['fn'] == 'function', mapinfo)
+        check('[%s] SAMPLE_AUDIO_MAP intact (169 keys · resolver present)' % target, mapinfo['map'] == 169 and mapinfo['fn'] == 'function', mapinfo)
         voice = pg.evaluate("() => typeof window.MalPopIT.speak === 'function'")
         check('[%s] Smart voice speak() regression hook present' % target, voice)
 

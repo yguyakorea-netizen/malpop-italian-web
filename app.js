@@ -1,6 +1,6 @@
 /* MalPop Italian v2.1 — app logic (16,000 items · lazy vocab chunks 2–14 + patterns ext 2 packs + survival ext 2 packs + business/humor/literal/glue)
    Pure vanilla JS. No external requests, no CDN (Web Speech API only).
-   Data files: data-pron.js (45) · data-vocab.js (500 base · 36 categories meta · 14 chunks = 6,600) · data-vibe.js (50) · data-rizz.js (30) ·
+   Data files: data-pron.js (45) · data-vocab.js (500 base · 36 categories meta · 14 chunks = 6,600) · data-vibe.js (100) · data-rizz.js (200) ·
    data-patterns.js (300 = 3 levels × 100 · 600 examples) · data-survival.js (1,300, 11 situations) + data-survival-2.js lazy (1,000, 10 more situations) + data-survival-3.js lazy (200, 2 more situations) ·
    data-regional.js (100, Standard Italian vs Rome · Milan · Naples · Sicily) · data-textbook.js (60) · data-connectors-100.js lazy (100) ·
    TTS: v2.1 MP3-first — 369 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Kore) = 169 (v2.1) + 200 core-200 (Survival 100 · Patterns 100) for first-exposure Sounds/Vocab/Survival/Patterns/Vibe/Rizz/Regional/Textbook/Glue cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API fallback (it-IT smart voice picker + 10 UI-locale voices for hands-free meanings). */
@@ -3450,7 +3450,7 @@
     }
   }
 
-  /* ═══════════════ VIBE SLIDER (50) + RIZZ (30) ═══════════════ */
+  /* ═══════════════ VIBE SLIDER (100) + RIZZ (200) ═══════════════ */
   function vbFiltered() {
     var items = vibeData().items;
     if (state.vibeCat === 'all') return items;
@@ -3671,7 +3671,7 @@
        "flame freeze" (1 per week, refilled every Monday); otherwise the streak simply starts again — no punishment, no energy.
      · Review Notebook: localStorage malpop_it_srs_v1 {items:{id:{box,due,wrong,right,seen,ko,rom,meaning,src}}, day:{date,count}}
        Spacing 1 → 3 → 7 → 14 days. Correct → next stage; wrong → back to 1 day. Free 10 reviews a day, unlimited with Pro.
-     · Vibe Lab Quiz: 🌡️ active quiz built from the 50 Vibe sets (data-vibe.js).
+     · Vibe Lab Quiz: 🌡️ active quiz built from the 100 Vibe sets (data-vibe.js).
        5 questions a day → 3 choices (temperature or sentence) → wrong answer explains why, 1.0x / 0.8x listen,
        3-temperature comparison, ⭐ save this set, and the missed sentence lands in the Review Notebook.
        Pro unlocks unlimited rounds across all 50 situations. */
@@ -4134,7 +4134,7 @@
     host.innerHTML = top;
   }
 
-  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 50 Vibe sets ───────── */
+  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 100 Vibe sets ───────── */
   function toneSets() { return vibeData().items; }
   function toneById(id) { return vbById(id); }
   function ensureTone(cb) { if (cb) cb(); }

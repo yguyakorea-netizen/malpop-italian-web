@@ -20664,9 +20664,9 @@
        love · Il tuo sorriso mi illumina la giornata. → rz-cute-01 · audio/sample/rz-cute-01.mp3 (local)
        work · Possiamo fissare la prossima riunione? → bz-040 · Backblaze B2 bz-040.mp3 */
   var WHY_SCENES = {
-    travel: { text: "Un caffè, per favore.", roman: "oon kaf-FEH, per fah-VOH-reh", t: { "en": "A coffee, please.", "ko": "커피 한 잔 주세요.", "ja": "コーヒーを一つお願いします。", "zh": "请给我一杯咖啡。", "es": "Un café, por favor.", "vi": "Cho tôi một ly cà phê.", "th": "ขอกาแฟหนึ่งแก้ว", "fr": "Un café, s'il vous plaît.", "de": "Einen Kaffee, bitte.", "pt": "Um café, por favor." } },
-    love: { text: "Il tuo sorriso mi illumina la giornata.", roman: "eel TOO-oh sor-REE-zoh mee il-LOO-mee-nah lah jor-NAH-tah", t: { "en": "Your smile lights up my day.", "ko": "네 미소가 내 하루를 밝혀 줘.", "ja": "あなたの笑顔が私の一日を照らす。", "zh": "你的笑容点亮了我的一天。", "es": "Tu sonrisa me ilumina el día.", "vi": "Nụ cười của bạn làm bừng sáng cả ngày của tôi.", "th": "รอยยิ้มของคุณทำให้วันของฉันสว่างขึ้น", "fr": "Ton sourire illumine ma journée.", "de": "Dein Lächeln hellt meinen Tag auf.", "pt": "O teu sorriso ilumina o meu dia." } },
-    work: { text: "Possiamo fissare la prossima riunione?", roman: "pos-SYAH-moh fis-SAH-reh lah PROS-see-mah ryoo-NYOH-neh", t: { "en": "Can we schedule the next meeting?", "ko": "다음 회의 일정을 잡을 수 있을까요?", "ja": "次の会議の予定を決められますか。", "zh": "我们能约一下下次会议吗？", "es": "¿Podemos fijar la próxima reunión?", "vi": "Mình đặt lịch cuộc họp tiếp theo nhé?", "th": "นัดประชุมครั้งต่อไปได้ไหม", "fr": "Pouvons-nous fixer la prochaine réunion ?", "de": "Können wir das nächste Meeting festlegen?", "pt": "Podemos marcar a próxima reunião?" } }
+    travel: { text: "Un caffè, per favore.", roman: "oon kaf-FEH, per fah-VOH-reh", phon: { ko: "운 카페, 페르 파보레.", ja: "ウン カッフェ、ペル ファヴォーレ。" }, t: { "en": "A coffee, please.", "ko": "커피 한 잔 주세요.", "ja": "コーヒーを一つお願いします。", "zh": "请给我一杯咖啡。", "es": "Un café, por favor.", "vi": "Cho tôi một ly cà phê.", "th": "ขอกาแฟหนึ่งแก้ว", "fr": "Un café, s'il vous plaît.", "de": "Einen Kaffee, bitte.", "pt": "Um café, por favor." } },
+    love: { text: "Il tuo sorriso mi illumina la giornata.", roman: "eel TOO-oh sor-REE-zoh mee il-LOO-mee-nah lah jor-NAH-tah", phon: { ko: "일 투오 소리조 미 일루미나 라 조르나타.", ja: "イル トゥオ ソッリーゾ ミ イルミナ ラ ジョルナータ。" }, t: { "en": "Your smile lights up my day.", "ko": "네 미소가 내 하루를 밝혀 줘.", "ja": "あなたの笑顔が私の一日を照らす。", "zh": "你的笑容点亮了我的一天。", "es": "Tu sonrisa me ilumina el día.", "vi": "Nụ cười của bạn làm bừng sáng cả ngày của tôi.", "th": "รอยยิ้มของคุณทำให้วันของฉันสว่างขึ้น", "fr": "Ton sourire illumine ma journée.", "de": "Dein Lächeln hellt meinen Tag auf.", "pt": "O teu sorriso ilumina o meu dia." } },
+    work: { text: "Possiamo fissare la prossima riunione?", roman: "pos-SYAH-moh fis-SAH-reh lah PROS-see-mah ryoo-NYOH-neh", phon: { ko: "포시아모 피사레 라 프로시마 리우니오네?", ja: "ポッシアーモ フィッサーレ ラ プロッシマ リウニョーネ？" }, t: { "en": "Can we schedule the next meeting?", "ko": "다음 회의 일정을 잡을 수 있을까요?", "ja": "次の会議の予定を決められますか。", "zh": "我们能约一下下次会议吗？", "es": "¿Podemos fijar la próxima reunión?", "vi": "Mình đặt lịch cuộc họp tiếp theo nhé?", "th": "นัดประชุมครั้งต่อไปได้ไหม", "fr": "Pouvons-nous fixer la prochaine réunion ?", "de": "Können wir das nächste Meeting festlegen?", "pt": "Podemos marcar a próxima reunião?" } }
   };
   var whySceneId = null;
   var whyPlayingBtn = null;
@@ -20681,13 +20681,38 @@
     try { return sampleAudioFile(sc.text); } catch (e) { return null; }
   }
 
+  /* 🈯 WHY pronunciation line — follows the UI language's own script:
+     ko UI → natural Hangul pronunciation · ja UI → natural Katakana pronunciation
+     · every other UI → the existing Easy Phonetic roman line. */
+  function whyPhonFor(sc) {
+    if (!sc) return '';
+    if (state.lang === 'ko') return (sc.phon && sc.phon.ko) || sc.roman || '';
+    if (state.lang === 'ja') return (sc.phon && sc.phon.ja) || sc.roman || '';
+    return sc.roman || '';
+  }
+  function whyPhonLang(sc) {
+    if (state.lang === 'ko' && sc && sc.phon && sc.phon.ko) return 'ko';
+    if (state.lang === 'ja' && sc && sc.phon && sc.phon.ja) return 'ja';
+    return 'it-Latn';
+  }
+  function whyPaintPhon(sc) {
+    var rom = $('#whyRoman');
+    if (!rom) return;
+    var txt = whyPhonFor(sc);
+    rom.textContent = txt;
+    rom.lang = whyPhonLang(sc);
+    rom.hidden = !txt;
+  }
+
   function whySyncLang() {
     var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
     if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
     if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
     if (!whySceneId) return;
+    var sc = whyScene(whySceneId);
     var mean = $('#whyMeaning');
-    if (mean) mean.textContent = whyMeaningFor(whyScene(whySceneId));
+    if (mean) mean.textContent = whyMeaningFor(sc);
+    whyPaintPhon(sc);
   }
 
   function whyPaint() {
@@ -20712,9 +20737,9 @@
     if (!sc) return;
     whySceneId = sceneId;
     whyErred = false;
-    var card = $('#whyCard'), el = $('#whyTarget'), rom = $('#whyRoman'), mean = $('#whyMeaning');
+    var card = $('#whyCard'), el = $('#whyTarget'), mean = $('#whyMeaning');
     if (el) el.textContent = sc.text;
-    if (rom) rom.textContent = sc.roman;
+    whyPaintPhon(sc);
     if (mean) mean.textContent = whyMeaningFor(sc);
     if (card) card.hidden = false;
     $$('.why-chip').forEach(function (b) {
@@ -20858,6 +20883,7 @@
     speakLoop3: speakLoop3,
     whyScenes: WHY_SCENES,
     whySelect: whySelect,
+    whyPhonFor: whyPhonFor,
     whyPlay: whyPlay,
     whyState: whyState,
     sampleAudioMap: SAMPLE_AUDIO_MAP,

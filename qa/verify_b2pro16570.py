@@ -8,7 +8,7 @@ intercepted in the browser and aborted (counted, not fetched), so a QA run costs
 A. repo  : audio/sample still exactly 369 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 369 keys ·
            B2_AUDIO_MAP 16,570 keys / 16,570 unique ids / 0 overlap with the sample map · 15,570 earlier ids kept ·
            audio/b2_map.json 16,570-key mirror (+ wave17 · wave16 · wave15 · wave14 · wave13 … wave10 blocks · survival 2,349) · legacy, wave-1 … wave-13 keys intact ·
-           index.html app.js?v=20270101b2pro16570 + hermes.css/js + scroll-tabs.js + styles.css + stamp v1.2.0 + tab-polish.js + id="vipPass" + privacy.html + ONVIA TRADING footer kept ·
+           index.html app.js?v=20270101onvia1 + hermes.css/js + scroll-tabs.js + styles.css + stamp v1.2.0 + tab-polish.js + id="vipPass" + privacy.html + ONVIA TRADING footer kept ·
            data fix data-patterns-ext2.js: 0 lowercase sentence starts (100 fixed) · 0 「{E}」 placeholders (220 → slot text) · PT2 keys in B2 map ·
            🔧 tbCard 🐢 0.8x data-speak = it.real (not it.textbook) · 🔄 literal tab en label = Literal→Natural
 B. http  : all 369 repo-local sample MP3 → 200 (localhost)
@@ -40,7 +40,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101b2pro16570'
+VER = 'app.js?v=20270101onvia1'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/italian/audio/b2/'
 PRO_KEY = 'malpop_it_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
@@ -534,10 +534,10 @@ def main():
     stamp = open(os.path.join(ROOT, 'stamp.js'), encoding='utf-8').read()
     ads = open(os.path.join(ROOT, 'app-ads.txt'), encoding='utf-8').read()
     priv = open(os.path.join(ROOT, 'privacy.html'), encoding='utf-8').read()
-    check('repo: protected kept — stamp.js v1.2.0 + stamp.css?v=20261231c + tab-polish.js · app-ads.txt · privacy.html ONVIA TRADING · footer 「© 2026 ONVIA TRADING Co., Ltd.」',
-          'stamp.js v1.2.0' in stamp and 'stamp.js?v=20261231c' in idx and 'stamp.css?v=20261231c' in idx
+    check('repo: protected kept — stamp.js v1.2.0 + stamp.css?v=20261231c + tab-polish.js · app-ads.txt · privacy.html ONVIA TRADING · footer 「© 2026 ONVIA Co., Ltd.」',
+          'stamp.js v1.2.0' in stamp and 'stamp.js?v=20270101onvia1' in idx and 'stamp.css?v=20261231c' in idx
           and 'tab-polish.js?v=20261231ux' in idx and 'google.com, pub-3216660362012473, DIRECT' in ads
-          and 'ONVIA TRADING Co., Ltd.' in priv and '© 2026 ONVIA TRADING Co., Ltd.' in idx
+          and 'ONVIA TRADING Co., Ltd.' in priv and '© 2026 ONVIA Co., Ltd.' in idx
           and os.path.exists(os.path.join(ROOT, 'stamp.css')), '')
     tb_real = "esc(it.real) + '\" data-lang=\"it-IT\" data-rate=\"0.8\""
     tb_tbook = "esc(it.textbook) + '\" data-lang=\"it-IT\" data-rate=\"0.8\""

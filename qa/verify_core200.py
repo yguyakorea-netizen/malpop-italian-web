@@ -9,7 +9,7 @@ Checks (local server by default · --live runs the same checks against https://i
   C. UI: Survival sv-airport-03 (new) Listen → sv-airport-03.mp3 · Slow 0.8x · 🔁 3x loop 1.0→0.8→1.0 · new situation beach svy-beach-001
          Patterns pt-b-05 ex1/ex2 → pt-b-05-ex1/2.mp3 · travel pt-t-05 ex1 → pt-t-05-ex1.mp3 · polite pt-p-20 ex2 → pt-p-20-ex2.mp3
          PRO pt-b-11 locked for guest → unlocked with Pro record → pt-b-11-ex1.mp3
-  D. Preserved: search index 16,000 · Vocab 6,600 · Patterns 5,200 · Survival 2,500 (114 SAMPLE) · Sounds 45 · guest Pro lock
+  D. Preserved: search index 16,060 · Vocab 6,600 · Patterns 5,200 · Survival 2,500 (114 SAMPLE) · Sounds 45 · guest Pro lock
   E. Desktop 1280 + mobile 390/360/320: no horizontal overflow · card buttons never clip · console/page errors 0
 
 Usage: python3 qa/verify_core200.py [--live] [--report qa/out/report_core200.txt]
@@ -19,7 +19,7 @@ import argparse, functools, http.server, json, os, re, socketserver, sys, thread
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://it.malpop.com/'
-VER = 'app.js?v=20270101onvia1'
+VER = 'app.js?v=20270102biz200'
 PRO_KEY = 'malpop_it_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
 
@@ -274,8 +274,8 @@ def main():
             sv: MalPopIT.survival().items.length, pr: MalPopIT.pronData().items.length,
             svS: MalPopIT.survival().items.filter(x => x.tier === 'sample').length,
             patS: MalPopIT.patternsData().items.filter(x => x.tier === 'sample').length })""")
-        check(tag + ' 보존: 16,000 items — Vocab 6,600 · Patterns 5,200 · Survival 2,500 (114 SAMPLE) · Sounds 45 · Search index 16,000',
-              gi == 16000 and cnt == {'voc': 6600, 'pat': 5200, 'sv': 2500, 'pr': 45, 'svS': 114, 'patS': 140}, [gi, cnt])
+        check(tag + ' 보존: 16,060 items — Vocab 6,600 · Patterns 5,200 · Survival 2,500 (114 SAMPLE) · Sounds 45 · Search index 16,060',
+              gi == 16060 and cnt == {'voc': 6600, 'pat': 5200, 'sv': 2500, 'pr': 45, 'svS': 114, 'patS': 140}, [gi, cnt])
 
         # Desktop layout
         dm = overflow_metrics(pg, '#patList')

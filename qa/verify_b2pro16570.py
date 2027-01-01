@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""☁️ MalPop Italian — Backblaze B2 PRO MP3 QA (wave 17 · B2_AUDIO_MAP 16,570 clips · 16,939 spoken clips = 16K goal · italian/audio/b2/<id>.mp3).
+"""☁️ MalPop Italian — Backblaze B2 PRO MP3 QA (wave 17 · B2_AUDIO_MAP 16,630 clips · 16,999 spoken clips = 16K goal · italian/audio/b2/<id>.mp3).
 
 B2 CLASS-B SAFE: this script never HEADs or GETs a Backblaze URL itself. Every B2 request the page tries is
 intercepted in the browser and aborted (counted, not fetched), so a QA run costs 0 Class B transactions.
 
 A. repo  : audio/sample still exactly 369 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 369 keys ·
-           B2_AUDIO_MAP 16,570 keys / 16,570 unique ids / 0 overlap with the sample map · 15,570 earlier ids kept ·
-           audio/b2_map.json 16,570-key mirror (+ wave17 · wave16 · wave15 · wave14 · wave13 … wave10 blocks · survival 2,349) · legacy, wave-1 … wave-13 keys intact ·
-           index.html app.js?v=20270101onvia1 + hermes.css/js + scroll-tabs.js + styles.css + stamp v1.2.0 + tab-polish.js + id="vipPass" + privacy.html + ONVIA TRADING footer kept ·
+           B2_AUDIO_MAP 16,630 keys / 16,630 unique ids / 0 overlap with the sample map · 15,570 earlier ids kept ·
+           audio/b2_map.json 16,630-key mirror (+ wave17 · wave16 · wave15 · wave14 · wave13 … wave10 blocks · survival 2,349) · legacy, wave-1 … wave-13 keys intact ·
+           index.html app.js?v=20270102biz200 + hermes.css/js + scroll-tabs.js + styles.css + stamp v1.2.0 + tab-polish.js + id="vipPass" + privacy.html + ONVIA TRADING footer kept ·
            data fix data-patterns-ext2.js: 0 lowercase sentence starts (100 fixed) · 0 「{E}」 placeholders (220 → slot text) · PT2 keys in B2 map ·
            🔧 tbCard 🐢 0.8x data-speak = it.real (not it.textbook) · 🔄 literal tab en label = Literal→Natural
 B. http  : all 369 repo-local sample MP3 → 200 (localhost)
@@ -21,9 +21,9 @@ D. ui    : guest Pro lock kept · Hermes MORE tab regression (More ▾ · 7 extr
            → Textbook vs Real: every tbCard 🐢 0.8x data-speak == real line · tb-01 0.8x plays audio/sample/tb-01-real.mp3 at 0.8x
            → literal tab (en): 「🔄 Literal→Natural (100)」
 E. layout: desktop 1280 + mobile 390/360 · no horizontal overflow · buttons inside cards · console/pageerror 0
-F. kept  : 16,000 search · Vocab 6,600 · Patterns 5,200 (140 SAMPLE) · Survival 2,500 (114 SAMPLE) · Sounds 45
+F. kept  : 16,060 search · Vocab 6,600 · Patterns 5,200 (140 SAMPLE) · Survival 2,500 (114 SAMPLE) · Sounds 45
 
-Usage: python3 qa/verify_b2pro16570.py [--report qa/out/report_b2pro16570.txt]
+Usage: python3 qa/verify_b2pro16630.py [--report qa/out/report_b2pro16630.txt]
 """
 import argparse
 import functools
@@ -40,7 +40,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101onvia1'
+VER = 'app.js?v=20270102biz200'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/italian/audio/b2/'
 PRO_KEY = 'malpop_it_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
@@ -91,7 +91,7 @@ def load_playwright():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro16570.txt'))
+    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro16630.txt'))
     a = ap.parse_args()
 
     b2map_path = os.path.join(ROOT, 'audio', 'b2_map.json')
@@ -111,8 +111,8 @@ def main():
     check('repo: SAMPLE_AUDIO_MAP 369 keys → 369 unique files · all present on disk',
           len(mp) == 369 and len(set(mp.values())) == 369 and set(mp.values()) == set('audio/sample/%s.mp3' % s for s in sample_files),
           {'keys': len(mp), 'files': len(sample_files)})
-    check('repo: B2_AUDIO_MAP 16,570 keys / 16,570 unique ids / 0 shared key or id with the 369 local clips',
-          len(bm) == 16570 and len(set(bm.values())) == 16570 and not (set(bm) & set(mp))
+    check('repo: B2_AUDIO_MAP 16,630 keys / 16,630 unique ids / 0 shared key or id with the 369 local clips',
+          len(bm) == 16630 and len(set(bm.values())) == 16630 and not (set(bm) & set(mp))
           and not ({v[:-4] for v in bm.values()} & set(sample_files)),
           {'keys': len(bm), 'ids': len(set(bm.values())), 'key_overlap': len(set(bm) & set(mp))})
     w10 = (clips or {}).get('wave10') or {}
@@ -121,8 +121,8 @@ def main():
     w13 = (clips or {}).get('wave13') or {}
     w14 = (clips or {}).get('wave14') or {}
     lv_want = {'bn': 92, 'ho': 92, 'cl': 92, 'be': 92, 'dl': 92, 'pa': 90, 'sm': 90, 'sp': 90, 'na': 90, 'ed': 90, 'lg': 90}
-    check('repo: audio/b2_map.json = 16,570-key mirror of B2_AUDIO_MAP · prefix italian/ · audio/b2/ · it-IT-ElsaNeural · survival 2,349 · wave9 1,000 · wave10 1,000 · wave11 1,000 · wave12 1,000 · wave13 1,000 · wave14 1,000 · wave15 1,000 · wave16 1,000 · wave17 1,000 (wave11–13 theme patterns 1,000 each · patterns_count 500 · 11 theme levels 92×5 + 90×6 · wave13 1 skipped pt2-be-184)',
-          bool(clips) and clips['count'] == 16570 and clips['map'] == bm and clips['prefix'] == 'italian/'
+    check('repo: audio/b2_map.json = 16,630-key mirror of B2_AUDIO_MAP · prefix italian/ · audio/b2/ · it-IT-ElsaNeural · survival 2,349 · wave9 1,000 · wave10 1,000 · wave11 1,000 · wave12 1,000 · wave13 1,000 · wave14 1,000 · wave15 1,000 · wave16 1,000 · wave17 1,000 (wave11–13 theme patterns 1,000 each · patterns_count 500 · 11 theme levels 92×5 + 90×6 · wave13 1 skipped pt2-be-184)',
+          bool(clips) and clips['count'] == 16630 and clips['map'] == bm and clips['prefix'] == 'italian/'
           and clips['dir'] == 'audio/b2/' and clips['voice'] == 'it-IT-ElsaNeural'
           and len(clips.get('survival') or []) == 2349 and (clips.get('survival') or [])[-1] == 'svy-delivery-100'
           and w11.get('count') == 1000 and w11.get('patterns') == 1000 and w11.get('patterns_count') == 500
@@ -551,8 +551,8 @@ def main():
     md5s = [hashlib.md5(open(os.path.join(ROOT, 'audio/sample', s + '.mp3'), 'rb').read()).hexdigest() for s in sample_files]
     surv_ids = sum(1 for v in bm.values() if v.startswith(('sv-', 'svx-', 'svy-')))
     check('repo: 369 sample MP3 all distinct (md5) · every B2 clip id unique · 2,349 survival ids (wave-17 adds 0) · 4,175 pt2- ids · 76 lt- ids → Literal PRO 100% · 593 gw- ids → Connectors PRO 100% · '
-          '540 rg- ids (183 + 357 → Regional PRO 100%) · 509 tb- ids (+509 → Textbook PRO 100%) · 2,134 voc- ids (+1,000 → Vocab PRO items 1,082 / 6,470 · 16,939 spoken clips = 16K goal)',
-          len(set(md5s)) == 369 and len(set(bm.values())) == 16570 and surv_ids == 2349
+          '540 rg- ids (183 + 357 → Regional PRO 100%) · 509 tb- ids (+509 → Textbook PRO 100%) · 2,134 voc- ids (+1,000 → Vocab PRO items 1,082 / 6,470 · 16,999 spoken clips = 16K goal)',
+          len(set(md5s)) == 369 and len(set(bm.values())) == 16630 and surv_ids == 2349
           and sum(1 for v in bm.values() if v.startswith('pt2-')) == 4175
           and sum(1 for v in bm.values() if v.startswith('lt-')) == 76
           and sum(1 for v in bm.values() if v.startswith('gw-')) == 593
@@ -661,8 +661,8 @@ def main():
         pg.goto(base, wait_until='networkidle')
         pg.wait_for_selector('.mode-tab', timeout=25000)
         src = pg.evaluate("() => Array.from(document.scripts).map(s => s.getAttribute('src') || '').filter(s => s.indexOf('app.js') === 0)[0]")
-        check('ui: page loads ' + VER + ' · MalPopIT.b2AudioMap 16,570 keys · b2AudioBase italian',
-              src == VER and pg.evaluate("() => Object.keys(MalPopIT.b2AudioMap || {}).length") == 16570
+        check('ui: page loads ' + VER + ' · MalPopIT.b2AudioMap 16,630 keys · b2AudioBase italian',
+              src == VER and pg.evaluate("() => Object.keys(MalPopIT.b2AudioMap || {}).length") == 16630
               and pg.evaluate("() => (MalPopIT.b2AudioBase || '').indexOf('/malpop-audio/italian/') > 0"), src)
 
         js = pg.evaluate("""() => ({
@@ -1572,8 +1572,8 @@ def main():
             sv: MalPopIT.survival().items.length, pr: MalPopIT.pronData().items.length,
             svS: MalPopIT.survival().items.filter(x => x.tier === 'sample').length,
             patS: MalPopIT.patternsData().items.filter(x => x.tier === 'sample').length })""")
-        check('kept: 16,000 search · Vocab 6,600 · Patterns 5,200 (140 SAMPLE) · Survival 2,500 (114 SAMPLE) · Sounds 45',
-              gi == 16000 and cnt == {'voc': 6600, 'pat': 5200, 'sv': 2500, 'pr': 45, 'svS': 114, 'patS': 140}, [gi, cnt])
+        check('kept: 16,060 search · Vocab 6,600 · Patterns 5,200 (140 SAMPLE) · Survival 2,500 (114 SAMPLE) · Sounds 45',
+              gi == 16060 and cnt == {'voc': 6600, 'pat': 5200, 'sv': 2500, 'pr': 45, 'svS': 114, 'patS': 140}, [gi, cnt])
 
         # clear the pattern search and check layout on full lists
         pg.fill('#patSearch', '')
@@ -1669,7 +1669,7 @@ def main():
     total = len(results)
     os.makedirs(os.path.dirname(a.report), exist_ok=True)
     with open(a.report, 'w', encoding='utf-8') as f:
-        f.write('MalPop Italian — B2 PRO MP3 QA (wave 17 · 16,570 clips · 16,939 spoken clips · italian/audio/b2/) · %s\n' % time.strftime('%Y-%m-%d %H:%M:%S'))
+        f.write('MalPop Italian — B2 PRO MP3 QA (wave 17 · 16,630 clips · 16,999 spoken clips · italian/audio/b2/) · %s\n' % time.strftime('%Y-%m-%d %H:%M:%S'))
         f.write('B2 network calls made by this QA: 0 Class B (every B2 URL intercepted + aborted)\n\n')
         for n, o, d in results:
             f.write(('PASS ' if o else 'FAIL ') + n + ((' — ' + str(d)) if d != '' else '') + '\n')

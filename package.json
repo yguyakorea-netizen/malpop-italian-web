@@ -2,7 +2,7 @@
   "name": "malpop-italian-web",
   "version": "2.0.0",
   "private": true,
-  "description": "MalPop Italian v2.1 — 16,000-item mobile-first Italian learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step).",
+  "description": "MalPop Italian v2.1 — 16,060-item mobile-first Italian learning web app for 10 learner UI languages (Capacitor/Android-ready, zero build step).",
   "scripts": {
     "serve": "python3 -m http.server 8790",
     "qa": "python3 qa/verify_16000.py --target local",

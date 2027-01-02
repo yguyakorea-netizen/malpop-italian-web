@@ -85,3 +85,9 @@ python3 qa/verify_smart_voice.py [--live]        # smart voice picker regression
 ## 16,060 = 45 + 6,600 + 100 + 200 + 5,200 + 2,500 + 400 + 300 + 200 + 100 + 100 + 315
 
 Deploy target: GitHub Pages (`main` push) + custom domain `it.malpop.com` (CNAME).
+
+## 🎙️ P0 패턴 예문 Wave 1 (2027-01-02 · 누락 패턴 예문 전량 보수)
+
+- 누락 385행 → 고유 **385클립** `italian/audio/b2/<pt-id>-ex1|ex2.mp3` (it-IT-ElsaNeural · edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS)
+- B2 `italian/audio/b2/` 16,630 → **17,015** text-keyed clips · `app.js` B2_AUDIO_MAP + `audio/b2_map.json` 동일 · `app.js?v=20270102p0pat1`
+- ASR(faster-whisper small): raw ≥0.80 385/385 · prompt 재전사 회복 0 · ASR 한계 0

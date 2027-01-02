@@ -91,3 +91,11 @@ Deploy target: GitHub Pages (`main` push) + custom domain `it.malpop.com` (CNAME
 - 누락 385행 → 고유 **385클립** `italian/audio/b2/<pt-id>-ex1|ex2.mp3` (it-IT-ElsaNeural · edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS)
 - B2 `italian/audio/b2/` 16,630 → **17,015** text-keyed clips · `app.js` B2_AUDIO_MAP + `audio/b2_map.json` 동일 · `app.js?v=20270102p0pat1`
 - ASR(faster-whisper small): raw ≥0.80 385/385 · prompt 재전사 회복 0 · ASR 한계 0
+
+## 🎙️ P0 맛보기(SAMPLE) 누락 Wave 3 (2027-01-02 · 맛보기 노출 값 누락 보수)
+
+- 맛보기(SAMPLE) 노출 값 중 맵·로컬 샘플에 없던 **206값 → 205클립** `italian/audio/b2/<id>.mp3` (it-IT-ElsaNeural · edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms 트림)
+- 팩 구성: BUSINESS 20 · HUMOR 19 · LITERAL 13 · REGIONAL 37 · TEXTBOOK 18 · VIBE 22 · VOCAB 76
+- B2 `italian/audio/b2/` 17,015 → **17,220** text-keyed clips · `app.js` B2_AUDIO_MAP + `audio/b2_map.json` 동일 · `app.js?v=20270102p0sample3`
+- ASR(faster-whisper small): raw ≥0.80 194/205 · prompt 재전사 회복 10 · ASR 한계 1 (동일 텍스트 재합성 파형 상관 ≥0.997 · 확인)
+- 같은 문장 1건 중복: `hm-081` ≡ `lt-064` 「In bocca al lupo!」 → 한 클립 공유 (`lt-064`는 별칭 키)
